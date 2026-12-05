@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>敦煌琵琶譜工作臺</title>
+<!-- Web fonts are optional: loaded without blocking, so the page works offline or where the font host is unreachable. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="top">
+  <div class="brand">
+    <h1><span class="zh">敦煌琵琶譜工作臺</span><span class="en">Dunhuang Pipa Notation Workbench</span></h1>
+    <p class="sub"><span class="zh">P.3808 · P.3719 · P.3539　譜字、音位、各家解譯與雙向轉寫，並與天平琵琶譜、五絃譜、片假名對照</span><span class="en">P.3808 · P.3719 · P.3539 — signs, positions, competing decipherments, two-way transcription, compared with the Tenpyō and five-string scores and with katakana</span></p>
+  </div>
+  <div class="seg" id="langseg" role="group" aria-label="Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#signs" data-tab="signs"><span class="zh">譜字與琵琶</span><span class="en">Signs &amp; lute</span></a>
+  <a href="#scores" data-tab="scores"><span class="zh">三卷樂譜</span><span class="en">The three scores</span></a>
+  <a href="#sandbox" data-tab="sandbox"><span class="zh">沙盒</span><span class="en">Sandbox</span></a>
+  <a href="#compare" data-tab="compare"><span class="zh">傳本對照</span><span class="en">Across the sources</span></a>
+  <a href="#kana" data-tab="kana"><span class="zh">譜字與片假名</span><span class="en">Signs &amp; katakana</span></a>
+  <a href="#scholars" data-tab="scholars"><span class="zh">各家與出處</span><span class="en">Scholars &amp; sources</span></a>
+</nav>
+
+<section class="bar" id="bar" aria-label="settings">
+  <label class="fld"><span class="lab"><span class="zh">解譯方案</span><span class="en">Reading</span></span>
+    <select id="preset"></select></label>
+  <div class="fld"><span class="lab"><span class="zh">定弦（一至四弦，由低到高）</span><span class="en">Tuning (strings I–IV, low to high)</span></span>
+    <div class="tunrow" id="tunrow"></div></div>
+  <label class="fld"><span class="lab"><span class="zh">譜字音位</span><span class="en">Sign positions</span></span>
+    <select id="map"></select></label>
+  <label class="fld"><span class="lab"><span class="zh">節拍模型</span><span class="en">Rhythm model</span></span>
+    <select id="rhythm"></select></label>
+  <label class="chk"><input type="checkbox" id="ed" checked> <span class="zh">含陳應時校補</span><span class="en">Include Chen's supplements</span></label>
+</section>
+<p class="barnote" id="barnote"></p>
+
+<main>
+<!-- ============ SIGNS ============ -->
+<section class="view" id="v-signs">
+  <div class="two">
+    <div class="panel">
+      <h2><span class="zh">四弦四相琵琶</span><span class="en">Four strings, four frets</span></h2>
+      <p class="hint"><span class="zh">點任一音位試聽。組別決定定弦；空弦到第一相為全音，其後各相為半音。</span><span class="en">Click a position to hear it. The group sets the tuning; open string to fret 1 is a whole tone, the remaining frets are semitones.</span></p>
+      <div class="seg" id="grpseg" role="group"></div>
+      <div id="fretboard" class="fretboard"></div>
+      <div id="posinfo" class="posinfo"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="zh">二十譜字</span><span class="en">The twenty signs</span></h2>
+      <p class="hint"><span class="zh">列為弦，行為指位。字形據 P.3808 的寫法重繪；音高隨左側組別與上方定弦變動，數字是該字在 P.3808 該組十曲（第三組五曲）中的用字次數（陳應時 2005 表 4–6）。</span><span class="en">Columns are strings, rows are finger positions. Glyphs are redrawn after the forms in P.3808; pitches follow the group and tuning chosen; the small number is how often the sign occurs in that group of P.3808 (Chen 2005, tables 4–6).</span></p>
+      <div id="signtable" class="tblwrap"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2><span class="zh">輔助符號與術語</span><span class="en">Auxiliary marks and terms</span></h2>
+    <div id="marktable" class="tblwrap"></div>
+  </div>
+  <div class="panel">
+    <h2><span class="zh">P.3539 的「二十譜字」</span><span class="en">The twenty signs as listed in P.3539</span></h2>
+    <p class="hint"><span class="zh">原卷依「散打四聲、次指四聲、中指四聲、名指四聲、小指四聲」分五組抄寫。中指一組寫作 几 十 丨 ヒ，第三、四弦兩字與林謙三據日本樂琵琶譜訂定的音位相反；陳應時、席臻貫據曲終琶音判定原卷誤抄。</span><span class="en">The manuscript lists the signs in five groups: open strings, index, middle, ring and little finger. The middle-finger group reads 几 十 丨 ヒ, with the signs for strings III and IV reversed against the positions Hayashi fixed from Japanese biwa notation; Chen and Xi take the manuscript order to be a slip, on the evidence of the final chords.</span></p>
+    <div id="p3539" class="tblwrap"></div>
+  </div>
+</section>
+
+<!-- ============ SCORES ============ -->
+<section class="view" id="v-scores" hidden>
+  <div class="panel">
+    <div class="seg" id="msseg" role="group" aria-label="Manuscript"></div>
+    <div class="pickrow">
+      <label class="fld"><span class="lab"><span class="zh">樂曲</span><span class="en">Piece</span></span><select id="tune"></select></label>
+      <div class="btns">
+        <button type="button" id="prev" class="ghost">←</button>
+        <button type="button" id="next" class="ghost">→</button>
+        <button type="button" id="play" class="primary">▶ <span class="zh">播放</span><span class="en">Play</span></button>
+        <button type="button" id="stop" class="ghost">■ <span class="zh">停</span><span class="en">Stop</span></button>
+        <label class="fld inline"><span class="lab"><span class="zh">速度</span><span class="en">Tempo</span></span><input type="range" id="tempo" min="40" max="200" value="96"></label>
+      </div>
+    </div>
+    <div id="tuneinfo" class="tuneinfo"></div>
+  </div>
+  <div class="panel msfig" id="mspanel" hidden></div>
+  <div class="panel">
+    <div class="phead"><h2><span class="zh">譜字</span><span class="en">Tablature</span></h2>
+      <div class="seg" id="dirseg"><button type="button" data-dir="v" class="on"><span class="zh">直排</span><span class="en">Vertical</span></button><button type="button" data-dir="h"><span class="zh">橫排</span><span class="en">Horizontal</span></button></div></div>
+    <div id="tab" class="tab vertical"></div>
+    <p class="legend"><span class="k sq"></span><span class="zh">口 拍號</span><span class="en">口 square</span>　<span class="k dot"></span><span class="zh">、 掣（點）</span><span class="en">、 dot</span>　<span class="k tt">丁</span><span class="zh">住號</span><span class="en">pause sign</span>　<span class="k edk"></span><span class="zh">陳應時校補</span><span class="en">Chen's supplement</span>　<span class="k unk"></span><span class="zh">此處辨讀未定</span><span class="en">reading uncertain</span></p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2><span class="zh">譯譜（依上方方案即時計算）</span><span class="en">Transcription (computed from the settings above)</span></h2>
+      <div class="btns"><button type="button" id="play2" class="primary">▶ <span class="zh">從頭播放</span><span class="en">Play from the start</span></button><button type="button" id="stop2" class="ghost">■ <span class="zh">停</span><span class="en">Stop</span></button></div></div>
+    <p id="audiomsg" class="err" hidden></p>
+    <p class="hint" id="staffnote"></p>
+    <div id="staff" class="staffwrap"></div>
+  </div>
+</section>
+
+<!-- ============ SANDBOX ============ -->
+<section class="view" id="v-sandbox" hidden>
+  <div class="panel">
+    <h2><span class="zh">譜字 → 五線譜</span><span class="en">Signs → staff</span></h2>
+    <p class="hint"><span class="zh">點譜字加入；口、、、丁 加在前一字上。也可直接改下面的代碼：兩位數是「弦、相」（21 = 二弦一相），s 表示小號字，[ ] 是琶音，後綴 . o T 分別是 、 口 丁。</span><span class="en">Click signs to add them; 口, 、 and 丁 attach to the previous sign. You can also edit the code: two digits are string and fret (21 = string II, fret 1), s marks a small sign, [ ] a chord, and the suffixes . o T stand for 、 口 丁.</span></p>
+    <div class="seg" id="sbgrp"></div>
+    <div id="palette" class="palette"></div>
+    <div class="markbtns">
+      <button type="button" data-mk="." class="ghost">、</button>
+      <button type="button" data-mk="o" class="ghost">口</button>
+      <button type="button" data-mk="T" class="ghost">丁</button>
+      <button type="button" data-mk="s" class="ghost"><span class="zh">小號字</span><span class="en">small</span></button>
+      <button type="button" data-mk="[" class="ghost"><span class="zh">琶音起</span><span class="en">chord [</span></button>
+      <button type="button" data-mk="]" class="ghost"><span class="zh">琶音訖</span><span class="en">] end</span></button>
+      <button type="button" data-mk="bk" class="ghost"><span class="zh">退一字</span><span class="en">Undo</span></button>
+      <button type="button" data-mk="cl" class="ghost"><span class="zh">清空</span><span class="en">Clear</span></button>
+      <button type="button" id="sbplay" class="primary">▶ <span class="zh">播放</span><span class="en">Play</span></button>
+    </div>
+    <label class="fld wide"><span class="lab"><span class="zh">代碼</span><span class="en">Code</span></span><input id="sbcode" type="text" spellcheck="false" autocomplete="off"></label>
+    <p id="sberr" class="err" hidden></p>
+    <div id="sbtab" class="tab"></div>
+    <div id="sbstaff" class="staffwrap"></div>
+  </div>
+  <div class="panel">
+    <h2><span class="zh">音高 → 譜字</span><span class="en">Pitches → signs</span></h2>
+    <p class="hint"><span class="zh">輸入音名，以空格分隔。可寫科學音高（A2 C#3 Bb3），也可寫赫氏記法（A c# e a c'）。每個音列出此定弦下所有可用音位；粗框是按「少換弦、低相位」自動選的指位。</span><span class="en">Type pitch names separated by spaces, in scientific (A2 C#3 Bb3) or Helmholtz (A c# e a c') notation. Each pitch lists every position that sounds it in this tuning; the outlined one is the automatic choice, which prefers staying on a string and lower frets.</span></p>
+    <div class="seg" id="pgrp"></div>
+    <label class="fld wide"><span class="lab"><span class="zh">音高</span><span class="en">Pitches</span></span><input id="pin" type="text" spellcheck="false" autocomplete="off"></label>
+    <div id="pout"></div>
+  </div>
+</section>
+
+
+<!-- ============ ACROSS THE SOURCES ============ -->
+<section class="view" id="v-compare" hidden>
+  <div class="panel prose">
+    <h2><span class="zh">天平琵琶譜、五絃譜、敦煌譜：同一套譜字</span><span class="en">Tenpyō, five-string and Dunhuang: one set of signs</span></h2>
+    <div class="zh">
+      <p>天平琵琶譜（約 747 年）、五絃譜（底本約 773 年）和敦煌琵琶譜（933 年以前）用的是同一套唐代琵琶譜字。林謙三說，四弦琵琶和五弦琵琶在中國共用一種樂譜，只是五弦多一根弦，所以多用幾個字（林 1964，頁 70）。</p>
+      <ul>
+        <li><b>五絃譜</b>前四弦就用四弦琵琶的二十字，第五弦另用「子 九 中 四 五」，又有異體「口」（同「中」）、「小」（同「丨」）。全譜實用 24 字，加上碰巧沒用到的「乙」「ヒ」「ム」，至少 27 字（林 1965，頁 61）。按林謙三的解讀，五弦每根弦的相位與四弦琵琶相同。</li>
+        <li><b>天平琵琶譜</b>寫在天平十九年（747）七月廿七日寫經料紙納受帳的紙背（林謙三），只見 14 字，缺ユ、フ、て、丨，以及三弦第三、四相兩個由「之」變來的字；字形最古，例如三弦散聲寫作「リ」，敦煌譜和五絃譜作「ク」。</li>
+        <li>三份唐譜的差別主要在記號：敦煌譜有「口」，天平譜和五絃譜都沒有；五絃譜用「同」「同同」「同同同」表示反復。</li>
+        <li>日本人自撰的南宮琵琶譜（921）開始改寫字形：ス→下、ㄐ→斗、レ→コ、ヤ→也、て→乙；到《三五要錄》（12 世紀）定型為今天的近體譜字。</li>
+      </ul>
+    </div>
+    <div class="en">
+      <p>The Tenpyō biwa score (c. 747), the five-string score (source c. 773) and the Dunhuang scores (before 933) use the same set of Tang lute signs. Hayashi notes that in China the four-string and five-string lutes shared one notation, the five-string simply needing more signs for its extra string (Hayashi 1964, p. 70).</p>
+      <ul>
+        <li>The <b>five-string score</b> uses the twenty four-string signs on strings I–IV and adds 子 九 中 四 五 for string V, with the variants 口 (for 中) and 小 (for 丨). It uses 24 signs; adding 乙, ヒ and ム, which its modes happen not to need, gives at least 27 (Hayashi 1965, p. 61). In Hayashi’s reading each string has the same positions as on the four-string lute.</li>
+        <li>The <b>Tenpyō score</b>, on the back of a scriptorium account dated 747 (Hayashi), has only 14 signs, lacking ユ フ て 丨 and the two signs derived from 之 on string III, frets 3 and 4. Its forms are the oldest: open string III is written リ, where Dunhuang and the five-string score have ク.</li>
+        <li>The three Tang scores differ mainly in their marks: Dunhuang has 口, the Tenpyō and five-string scores do not; the five-string score marks repeats with 同, 同同, 同同同.</li>
+        <li>The Nangū biwa-fu (921), compiled in Japan, begins to rewrite the forms: ス→下, ㄐ→斗, レ→コ, ヤ→也, て→乙. By the Sango yōroku (12th c.) the later forms are fixed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel prose" id="tg">
+    <h2><span class="zh">天平琵琶譜與五絃譜：材料與關聯</span><span class="en">The Tenpyō score and the five-string score: the documents and how they relate</span></h2>
+    <div class="tblwrap"><table class="pair">
+      <thead><tr><th></th><th><span class="zh">天平琵琶譜</span><span class="en">Tenpyō biwa score</span></th><th><span class="zh">五絃譜</span><span class="en">Five-string score</span></th></tr></thead>
+      <tbody>
+        <tr><th><span class="zh">收藏</span><span class="en">Held at</span></th><td><span class="zh">正倉院，正倉院文書續々修第 37 帙第 2 卷</span><span class="en">Shōsōin; Shōsōin documents, Zoku-zokushū 37, roll 2</span></td><td><span class="zh">京都陽明文庫，近衛家世傳</span><span class="en">Yōmei Bunko, Kyoto; handed down in the Konoe family</span></td></tr>
+        <tr><th><span class="zh">形制</span><span class="en">Format</span></th><td><span class="zh">一紙斷簡，寫在天平十九年（747）七月廿七日寫經料紙納受帳的紙背；樂譜 6 行，尾殘</span><span class="en">A single fragment on the back of a scriptorium paper-receipt account dated 747; six lines of tablature, the end lost</span></td><td><span class="zh">紙本墨書卷子，幅 28 釐米、長 13.4 米。外題「五絃琴譜」是後人誤加，內題作「五絃」</span><span class="en">Paper scroll, 28 cm high, 13.4 m long. The outer title 五絃琴譜 is a later misnomer; the inner title is 五絃</span></td></tr>
+        <tr><th><span class="zh">年代依據</span><span class="en">Dating</span></th><td><span class="zh">正面文書的日期</span><span class="en">The date of the document on the other side</span></td><td><span class="zh">〈夜半樂〉末記「丑年閏十一月廿九日石大娘」，即寶龜四年（773）；卷末「承和九年（842）三月十一日書之」是別筆，林謙三以為後人補記。現存本為平安中期寫本，內容屬奈良時代末</span><span class="en">After Yahanraku: “ox year, intercalary 11th month, day 29, Shi Daniang”, i.e. 773. The closing “written on 11 March 842” is in another hand and, for Hayashi, a later addition. The copy is mid-Heian; the content is late Nara</span></td></tr>
+        <tr><th><span class="zh">樂器</span><span class="en">Instrument</span></th><td><span class="zh">四弦四柱琵琶</span><span class="en">Four-string, four-fret lute</span></td><td><span class="zh">五弦琵琶；正倉院北倉的螺鈿紫檀五絃琵琶是唯一的唐代實物</span><span class="en">Five-string lute; the inlaid five-string lute in the Shōsōin North Repository is the only surviving Tang instrument</span></td></tr>
+        <tr><th><span class="zh">內容</span><span class="en">Contents</span></th><td><span class="zh">題「黃鍾番假崇」；中間插一「調」字，此前是撥合一類，此後是本曲（林謙三據《三五要錄》判定）</span><span class="en">Headed 黃鍾番假崇; a 調 is written in the middle, before which comes a prelude (撥合) and after which the piece proper (Hayashi, by comparison with the Sango yōroku)</span></td><td><span class="zh">目錄稱「調曲并廿七種」，實為「調」6 種、「曲」22 種。「調」指撥合、調子一類，「曲」才是樂曲</span><span class="en">The contents list claims 27, but there are 6 調 and 22 曲. 調 are preludes and tuning pieces; 曲 are the pieces proper</span></td></tr>
+        <tr><th><span class="zh">調與定弦</span><span class="en">Mode and tuning</span></th><td><span class="zh">琵琶黃鐘調；林謙三定弦 E H e a，又疑奈良時代作 A e a d</span><span class="en">Biwa ōshiki-chō; Hayashi tunes it E B e a, perhaps A e a d in the Nara period</span></td><td><span class="zh">一越調、大食調、平調、黃鐘調、盤涉調、黃鐘角六調，定弦四種（見下方五弦指板）</span><span class="en">Six modes on four tunings (see the five-string board below)</span></td></tr>
+        <tr><th><span class="zh">譜字</span><span class="en">Signs</span></th><td><span class="zh">14 字</span><span class="en">14</span></td><td><span class="zh">24 字，另有 3 字本譜未用</span><span class="en">24, with 3 more unused here</span></td></tr>
+        <tr><th><span class="zh">記號</span><span class="en">Marks</span></th><td><span class="zh">火、丁、譜字右點；無「口」。林謙三：本是無拍子之曲，無「口」不足為怪</span><span class="en">火, 丁, the dot; no 口. Hayashi: the piece is unmetred, so no 口 is expected</span></td><td><span class="zh">火、丁、右點；反復記「同」「同同」「同同同」。雖收序、破之曲，也沒有「口」</span><span class="en">火, 丁, the dot; repeats marked 同, 同同, 同同同. No 口, although it contains metred jo and ha pieces</span></td></tr>
+        <tr><th><span class="zh">人名</span><span class="en">Names</span></th><td><span class="zh">「番假崇」：林謙三連讀為題。《三五要錄》此曲題「三手」、旁注「番假宗」，與「三手陳太娘」「丘泉三手」同一格式，所以也有人認為是傳習者之名</span><span class="en">番假崇: Hayashi reads it as part of the heading. The Sango yōroku heads the piece 三手 with 番假宗 beside it, in the same format as 三手陳太娘 and 丘泉三手, so some take it as the name of a transmitter</span></td><td><span class="zh">「石大娘」：林謙三認為原本由石姓女子書寫或收藏</span><span class="en">石大娘: for Hayashi, a woman surnamed Shi who wrote or owned the source copy</span></td></tr>
+        <tr><th><span class="zh">後世</span><span class="en">Afterlife</span></th><td><span class="zh">番假崇一曲在日本琵琶傳統中延續：南宮琵琶譜返風香調第三曲（院禪本題「三手　番叚宗」）、《三五要錄》返風香調「三手　番叚宗」及其「又彈」，林謙三據以比對。兩書都歸入返風香調，與天平譜的「黃鍾」不同（見下方「番假崇」對照）</span><span class="en">The piece lived on in Japanese biwa practice: the Nangū score’s third piece in hensōkō-chō (titled 三手 番叚宗 in the Inzen copy) and 三手 番叚宗 with its 又彈 in the Sango yōroku, which Hayashi compared. Both file it under hensōkō-chō, not ōshiki-chō (see the Bankasō comparison below)</span></td><td><span class="zh">五弦奏法在日本失傳。曲名多見於後世唐樂（王昭君、秦王破陣樂即散手、飲酒樂、崇明樂、聖明樂、三臺等），但古今旋律有出入</span><span class="en">Five-string playing died out in Japan. Many titles survive in later tōgaku (Ōshōkun, Shinnō hajin-raku = Sanju, Inshu-raku, Sūmei-raku, Seimei-raku, Santai…), with melodies that differ from the old ones</span></td></tr>
+      </tbody>
+    </table></div>
+    <h3><span class="zh">兩者的關聯</span><span class="en">How they connect</span></h3>
+    <ul class="zh">
+      <li><b>同一套書寫系統。</b>譜字相同，記號也相同（火、丁、右點），而且都不用「口」。林謙三把兩者連同敦煌譜歸為「第Ⅰ期」，即如實保存唐譜形態的一期。</li>
+      <li><b>同一時期傳入。</b>兩者都是奈良時代（8 世紀中後期）傳到日本的唐譜，早於藤原貞敏在揚州受譜（838）。可見在貞敏以前，日本已同時有四弦和五弦兩種唐代琵琶譜。</li>
+      <li><b>同樣分「調」與「曲」。</b>五絃譜以「調」稱撥合、調子一類的短曲，與「曲」分列；天平譜在撥合與本曲之間寫一「調」字。兩者都是先定弦試奏、再彈曲的格局。</li>
+      <li><b>同樣留下人名。</b>五絃譜有「石大娘」，天平譜的「番假崇」也可能是人名；《三五要錄》還保存「陳太娘」「丘泉」等。唐代樂譜署傳習者之名的做法，在這些日本傳本裏都看得到。</li>
+      <li><b>同樣對得上正倉院的實物。</b>正倉院藏有四弦琵琶數面和五弦琵琶一面。兩份譜說明這兩種樂器在奈良時代的日本確有人彈奏。</li>
+    </ul>
+    <ul class="en">
+      <li><b>One writing system.</b> The same signs and the same marks (火, 丁, the dot), and neither uses 口. Hayashi puts both, with Dunhuang, in his “period I”, which keeps the Tang form of notation intact.</li>
+      <li><b>One period of import.</b> Both are Tang scores brought to Japan in the Nara period (mid to late 8th century), before Fujiwara no Sadatoshi received scores at Yangzhou in 838. Japan thus had Tang notation for both the four- and the five-string lute before Sadatoshi.</li>
+      <li><b>The same split into 調 and 曲.</b> The five-string score lists 調 (preludes, tuning pieces) apart from 曲; the Tenpyō score writes 調 between its prelude and its piece. Both follow the pattern of a tuning prelude, then the piece.</li>
+      <li><b>Names attached.</b> The five-string score has 石大娘, and 番假崇 may also be a name; the Sango yōroku keeps others such as 陳太娘 and 丘泉. The Tang habit of attaching a transmitter’s name to a score is visible in all these Japanese copies.</li>
+      <li><b>Matching instruments.</b> The Shōsōin holds several four-string lutes and one five-string lute; the two scores show that both kinds were played in Nara Japan.</li>
+    </ul>
+    <h3><span class="zh">不能混為一談的地方</span><span class="en">Where they must be kept apart</span></h3>
+    <ul class="zh">
+      <li><b>樂器不同，同一個譜字音高不同。</b>兩者都有黃鐘調，但定弦不同。以「ス」（二弦第一相）為例：天平譜按林謙三的 E H e a 是 c♯，五絃譜黃鐘調（E A c e g）是 H。譜字只記指位，不記音高。</li>
+      <li><b>字形有小異。</b>三弦散聲天平譜作リ，五絃譜作ク；一弦第一相天平譜未見，五絃譜作「工」。</li>
+      <li><b>規模懸殊。</b>天平譜是一紙 6 行的殘譜，五絃譜是 28 首的長卷，兩者不宜等量齊觀。</li>
+      <li><b>後世命運不同。</b>天平譜的曲子經南宮譜傳到《三五要錄》，五弦傳統則在日本中斷。</li>
+    </ul>
+    <ul class="en">
+      <li><b>Different instruments, different pitches.</b> Both have an ōshiki-chō, but the tunings differ. Take ス (string II, fret 1): in Hayashi’s E B e a for the Tenpyō score it is C♯; in the five-string ōshiki-chō (E A c e g) it is B. A sign records a finger position, not a pitch.</li>
+      <li><b>Small differences of form.</b> Open string III is リ in the Tenpyō score and ク in the five-string score; string I, fret 1 is missing from the Tenpyō score and written 工 in the five-string one.</li>
+      <li><b>Very different size.</b> Six lines on one sheet against a scroll of 28 pieces.</li>
+      <li><b>Different afterlives.</b> The Tenpyō piece passed through the Nangū score into the Sango yōroku; the five-string tradition broke off in Japan.</li>
+    </ul>
+    <p class="hint"><span class="zh">出處：林謙三 1964，頁 70–71、74–75、79；林謙三 1965，頁 59–61。</span><span class="en">Sources: Hayashi 1964, pp. 70–71, 74–75, 79; Hayashi 1965, pp. 59–61.</span></p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2><span class="zh">八種來源的譜字字形</span><span class="en">Sign forms in eight sources</span></h2><div class="seg" id="cmporder"></div></div>
+    <p class="hint"><span class="zh">依林謙三 1964 表 1（頁 73）。字形用印刷字近似表示，與手寫原形有出入；帶虛線的格可停留看說明。紅字表示與敦煌譜寫法不同，「·」表示該來源不見此字。古笙竽管墨書和近體笙譜是笙的譜字，林謙三一併列出，因為兩種樂器共用字形，新舊變化也平行。</span><span class="en">After Hayashi 1964, table 1 (p. 73). Forms are approximated with printed characters and differ from the handwritten shapes; hover over a dotted cell for a note. Red marks a form that differs from Dunhuang; · means the sign does not occur in that source. The pipe inscriptions and later shō notation are mouth-organ signs: Hayashi includes them because the two instruments share the forms and change in parallel.</span></p>
+    <div id="cmptable" class="tblwrap"></div>
+    <ul class="notes">
+      <li><span class="zh">林謙三：ス本來不是「下」，寫作「下」是轉訛；古笙墨書偶見「下」，應是後人加筆。</span><span class="en">Hayashi: ス was not originally 下, which is a corruption; the single 下 among the pipe inscriptions is probably a later addition.</span></li>
+      <li><span class="zh">ㄐ變為「斗」，因為古體看似「斗」的草書。</span><span class="en">ㄐ became 斗 because the old form looks like a cursive 斗.</span></li>
+      <li><span class="zh">院禪本二弦第四相兼有レ、ㄹ形、コ三體，可見レ如何變成コ。</span><span class="en">For string II, fret 4, the Inzen copy has three forms, レ, an ㄹ-like form and コ, showing how レ became コ.</span></li>
+      <li><span class="zh">ヤ是「也」的草體；三弦第四相的唐代字形，林謙三稱作「ミ」，認為本是「之」，也可讀成「三」。</span><span class="en">ヤ is a cursive 也. Hayashi calls the Tang form for string III, fret 4 “ミ”, takes it to be 之 originally, and notes it could be read as 三.</span></li>
+      <li><span class="zh">二弦散聲的古體ㄥ，後世琵琶譜作し、笙譜作「乙」，都讀「乙」。</span><span class="en">The old form ㄥ for open string II becomes し in later biwa notation and 乙 in shō notation, both read as 乙.</span></li>
+    </ul>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h2><span class="zh">五弦琵琶</span><span class="en">The five-string lute</span></h2>
+      <p class="hint"><span class="zh">據林謙三 1965 表 1、表 2。每根弦散聲加四個相位，相距依次為全音、半音、半音、半音，與四弦琵琶相同；林謙三認為正倉院五弦琵琶的第五柱原是第五弦專用的孤柱。虛線圓圈的三字（乙、ヒ、ム）本譜未用。一至四弦借用本工作臺的敦煌字形；五絃譜寫法小異，例如一弦第一相作「工」。點音位試聽。</span><span class="en">After Hayashi 1965, tables 1–2. Each string has an open note and four positions, a whole tone then three semitones, as on the four-string lute; Hayashi takes the fifth fret on the Shōsōin five-string lute to be a short fret originally serving string V alone. The three dashed positions (乙, ヒ, ム) are not used in the score. Strings I–IV borrow this workbench’s Dunhuang glyphs; the five-string score writes some differently, e.g. 工 for string I, fret 1. Click a position to hear it.</span></p>
+      <div class="seg wrap" id="gtun"></div>
+      <div id="gogenboard" class="fretboard"></div>
+      <div id="gogeninfo" class="posinfo"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="zh">記號的異同</span><span class="en">Marks across the scores</span></h2>
+      <p class="hint"><span class="zh">依林謙三 1964 頁 74–75 與趙維平文。「、」的意義各家有爭議（見「譜字與琵琶」頁），此處只記林謙三的說法。</span><span class="en">After Hayashi 1964, pp. 74–75, and Zhao Weiping. The meaning of 、 is disputed (see Signs &amp; lute); only Hayashi’s reading is given here.</span></p>
+      <div id="marks2" class="tblwrap"></div>
+    </div>
+  </div>
+  <div class="panel prose" id="bk">
+    <h2><span class="zh">番假崇：《三五要錄》與南宮譜院禪本對照</span><span class="en">Bankasō: the Sango yōroku against the Inzen copy of the Nangū score</span></h2>
+    <div class="zh">
+      <p>天平琵琶譜題「黃鍾番假崇」（約 747）。林謙三拿它和《三五要錄》返風香調的「番假宗」比對，斷定譜中「調」字以前是撥合，以後是本曲；又拿南宮譜甲本返風香調第三曲和《三五要錄》此曲比對，指出南宮譜譜字右側的點與《三五要錄》的返撥記號過半相合（林 1964，頁 70、79）。</p>
+      <ul>
+        <li><b>《三五要錄》卷二</b>（調子品下）返風香調：「三手　番叚宗」，在「二手　丘泉」之後、「四手　白力桐」之前。正文之後另有「又彈」一段。林謙三說三五有「番假宗」兩種，應該就是指正文和又彈。</li>
+        <li><b>南宮譜院禪本</b>（書陵部伏-1026）返風香調依次是「丘泉一手」「二手　丘泉」「三手　番叚宗」「同調四手　白力桐」。可見林謙三所說的「第三曲」在院禪本裏已經題作番叚宗，與三五同一位置。院禪本只有正文，沒有又彈。</li>
+        <li>下表上排是《三五要錄》，以宮內廳本為底本，用伏見宮本（伏-931）、伏-1164（1365 年寫）互校，三本只有個別出入；下排是院禪本。書陵部的影像不能隨便轉載，這裏只放錄文。</li>
+      </ul>
+    </div>
+    <div class="en">
+      <p>The Tenpyō biwa score (c. 747) is headed 黃鍾番假崇. Hayashi compared it with 番假宗 in the hensōkō-chō section of the Sango yōroku and concluded that what precedes the 調 in the score is a prelude (撥合) and what follows is the piece proper. He also compared the third hensōkō-chō piece in copy A of the Nangū score with the same piece in the Sango yōroku, and found that the dots to the right of the Nangū signs agree in more than half the cases with the Sango back-stroke marks (Hayashi 1964, pp. 70, 79).</p>
+      <ul>
+        <li><b>Sango yōroku, vol. 2</b> (chōshi-bon, part 2), hensōkō-chō: 三手 番叚宗, after 二手 丘泉 and before 四手 白力桐. After the piece comes a section headed 又彈 (“played again”). Hayashi’s “two versions” of 番假宗 in the Sango yōroku must be the piece and this 又彈.</li>
+        <li><b>The Inzen copy of the Nangū score</b> (Shoryōbu Fu-1026) gives hensōkō-chō as 丘泉一手, 二手 丘泉, 三手 番叚宗, 同調四手 白力桐. Hayashi’s “third piece” is thus already titled 番叚宗 in the Inzen copy, in the same place as in the Sango yōroku. The Inzen copy has the piece only, without the 又彈.</li>
+        <li>In the table, the upper row is the Sango yōroku, from the Kunaichō copy collated with the Fushimi copy (Fu-931) and Fu-1164 (copied 1365), which differ only in a few details; the lower row is the Inzen copy. The Shoryōbu images may not be reproduced freely, so only transcriptions are given.</li>
+      </ul>
+    </div>
+    <div class="two bktop">
+      <div>
+        <h3><span class="zh">返風香調的調絃</span><span class="en">The hensōkō-chō tuning</span></h3>
+        <p class="hint"><span class="zh">卷二自注：「以一合丄同音」「以丄合之同音」「以ク合コ同音」「以し合八同音」。由此可推：一、二弦相差大二度，二、三弦和三、四弦各差純四度，一、四弦相差八度。這就是雙調用的 G A d g（Nelson 2018 也作 G2 A2 D3 G3）。這裏的絕對音高按此假定，相位依次為全音、半音、半音、半音。</span><span class="en">The rubric in vol. 2 reads 以一合丄同音, 以丄合之同音, 以ク合コ同音, 以し合八同音. Hence strings I–II are a major second apart, II–III and III–IV a fourth each, and I–IV an octave: the G A d g used for sōjō (Nelson 2018 also gives G2 A2 D3 G3). Absolute pitch here assumes that level; the frets give a tone, then three semitones.</span></p>
+        <div id="bktun" class="tblwrap"></div>
+      </div>
+      <div>
+        <h3><span class="zh">怎麼看</span><span class="en">How to read the table</span></h3>
+        <ul class="hint bkleg">
+          <li><span class="sw sm"></span><span class="zh">音位相同</span><span class="en">same position</span>　<span class="sw or"></span><span class="zh">音位同，小字或返撥不同</span><span class="en">same position, different ornament</span></li>
+          <li><span class="sw eq"></span><span class="zh">換弦同音（如コ＝ク）</span><span class="en">same pitch, other string (コ = ク)</span>　<span class="sw df"></span><span class="zh">音不同</span><span class="en">different pitch</span>　<span class="sw gp"></span><span class="zh">一方沒有</span><span class="en">missing on one side</span></li>
+          <li><span class="zh">ㇾ：返撥記號。三五寫作斜筆，院禪本多作右側點，偶作斜筆。三五的「八乂」，我們讀作返撥斜筆穿過八字右撇：院禪本相應處正是八加點。</span><span class="en">ㇾ: the back-stroke mark, a slanting stroke in the Sango yōroku and usually a dot on the right in the Inzen copy (sometimes a stroke). We read the Sango 八乂 as 八 with this stroke crossing its right leg; the Inzen copy has 八 with a dot in the same places.</span></li>
+          <li><span class="zh">小字：左手音。三五此曲直接寫小字（他曲也有寫「火」的），院禪本在小字前加「火」。丁、由照錄。</span><span class="en">Small signs: left-hand notes, written small in this piece of the Sango yōroku (other pieces there also write 火) and after 火 in the Inzen copy. 丁 and 由 are transcribed as they stand.</span></li>
+          <li><span class="zh">點任一格試聽兩本；▶ 按等時值連奏，丁後稍停。節奏未定，只供比較音高。</span><span class="en">Click a slot to hear both versions; ▶ plays the line in equal values with a short pause after 丁. The rhythm is unknown; this is for comparing pitch only.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bkbar">
+      <button type="button" id="bkplaya">▶ <span class="zh">三五要錄</span><span class="en">Sango yōroku</span></button>
+      <button type="button" id="bkplayb">▶ <span class="zh">南宮譜院禪本</span><span class="en">Nangū, Inzen copy</span></button>
+      <button type="button" class="bkstop">■</button>
+      <label><span class="zh">速度</span><span class="en">Tempo</span> <input id="bktempo" type="number" min="40" max="240" step="4" inputmode="numeric"></label>
+      <span class="bklab"><b>上</b><span class="zh">三五要錄</span><span class="en">Sango yōroku</span>　<b>下</b><span class="zh">院禪本</span><span class="en">Inzen copy</span></span>
+    </div>
+    <p class="hint" id="bkstats"></p>
+    <div id="bkgrid" class="bkgrid"></div>
+    <h3><span class="zh">注</span><span class="en">Notes</span></h3>
+    <div id="bknotes"></div>
+    <h3><span class="zh">兩本的關係</span><span class="en">What the comparison shows</span></h3>
+    <ul class="zh">
+      <li><b>同一首曲子。</b>兩本骨幹一致，大多數格子音位相同，少數換弦同音。</li>
+      <li><b>院禪本傳的是三五所記的「一說」。</b>三五旁注「一說：下以下八撥不彈之」，院禪本正好缺這八撥（§47–54）。《三五要錄》仍記下南宮系的這個彈法，只是列為異說。</li>
+      <li><b>記號一脈相承。</b>三五的返撥斜筆與院禪本的右側點大致對應，印證林謙三的說法；三五此曲的左手小字，院禪本寫作「火」加小字。</li>
+      <li><b>還有待解決的。</b>院禪本「十（火七）」（§21）與三五「十ㇾ（小下）」不合，可能是院禪本誤寫；院禪本把三五的左手小字寫成大字的地方有兩處（§16、§71），說明這些音在兩本裏的地位不同。</li>
+    </ul>
+    <ul class="en">
+      <li><b>The same piece.</b> The two versions share their outline: most slots are the same position, a few are the same pitch on another string.</li>
+      <li><b>The Inzen copy transmits the Sango yōroku’s “one view”.</b> The Sango margin says 一說：下以下八撥不彈之, and the Inzen copy lacks exactly these eight strokes (§47–54). The Sango yōroku still records the Nangū way of playing, but only as a variant.</li>
+      <li><b>The marks are continuous.</b> The Sango back-stroke and the Inzen dot mostly fall on the same notes, as Hayashi said; the small left-hand signs of the Sango version appear in the Inzen copy after 火.</li>
+      <li><b>Open questions.</b> Inzen 十(火七) at §21 does not match Sango 十ㇾ(small 下) and may be a slip. In two places (§16, §71) the Inzen copy writes as a full sign what the Sango yōroku writes as a small left-hand note, so these notes had a different status in the two versions.</li>
+    </ul>
+    <h3><span class="zh">三五要錄「又彈」</span><span class="en">The Sango yōroku 又彈</span></h3>
+    <p class="hint"><span class="zh">又彈從正文的「七ㇾ コ ク 下 ク」起重彈，後面換了一段。院禪本沒有這一段。</span><span class="en">The 又彈 takes up the piece again from 七ㇾ コ ク 下 ク and continues differently. The Inzen copy lacks it.</span></p>
+    <div class="bkbar"><button type="button" id="bkplaym">▶ <span class="zh">又彈</span><span class="en">又彈</span></button><button type="button" class="bkstop">■</button></div>
+    <div id="bkmata" class="bkgrid one"></div>
+    <div id="bkmnotes"></div>
+    <h3><span class="zh">天平譜為甚麼還沒放進來</span><span class="en">Why the Tenpyō score is not in the table yet</span></h3>
+    <ul class="zh">
+      <li>天平譜是一紙 6 行，題「黃鍾」，其後墨塗；中間的「調」字把撥合和本曲分開，尾殘（林 1964，頁 70）。六行又被幾道大筆劃過，手頭的宮內廳舊照解析度太低，逐字讀不穩，所以暫不列入。等有清楚的圖版，或者對照林謙三、平出久雄 1938 和何昌林 1983 的錄文，再補第三排。</li>
+      <li><b>調絃不同。</b>林謙三把「黃鍾」解作琵琶黃鐘調，取 E H e a，又說奈良時代或為 A e a d；芝祐靖復曲用 E A e g（民博目錄）。三五、南宮都在返風香調（G A d g）。四種調絃的弦間音程各不相同，同一個譜字在不同調絃下音高不同。所以對讀天平譜時，要先決定是按譜字對齊還是按音高對齊，兩種對齊得出的結果會不一樣。</li>
+    </ul>
+    <ul class="en">
+      <li>The Tenpyō score is six lines on one sheet, headed 黃鍾 followed by an inked-over passage; a 調 in the middle separates the prelude from the piece, and the end is lost (Hayashi 1964, p. 70). The lines are also crossed through with heavy strokes, and the old Kunaichō photograph available here is too coarse for a sign-by-sign reading, so it is left out for now. A third row can be added from a clearer image, or by checking against the readings of Hayashi and Hirade 1938 and He Changlin 1983.</li>
+      <li><b>The tunings differ.</b> Hayashi takes 黃鍾 as the biwa ōshiki-chō, E B e a, adding that in the Nara period it may have been A e a d; Shiba Sukeyasu’s reconstruction uses E A e g (Minpaku catalogue). The Sango and Nangū versions are in hensōkō-chō (G A d g). The four tunings have different intervals between strings, so the same sign gives different pitches under each. Before the Tenpyō score can be set beside the others, one has to decide whether to align by sign or by pitch, and the two alignments will not agree.</li>
+    </ul>
+    <h3><span class="zh">出處</span><span class="en">Sources</span></h3>
+    <div id="bksrc"></div>
+  </div>
+  <div class="panel"><h2><span class="zh">出處</span><span class="en">Sources</span></h2><div id="cmpsrc"></div></div>
+</section>
+
+<!-- ============ SIGNS AND KATAKANA ============ -->
+<section class="view" id="v-kana" hidden>
+  <div class="panel prose">
+    <h2><span class="zh">琵琶譜字與片假名</span><span class="en">Lute signs and katakana</span></h2>
+    <div class="zh">
+      <p>這一頁只比字形。琵琶譜字和片假名都由漢字省寫而來，形狀相近並不奇怪；要判斷有沒有傳承關係，至少要看三件事：</p>
+      <ol>
+        <li><b>時間</b>：這個譜字形是否在片假名出現（9 世紀初）以前已在日本使用。天平琵琶譜（747）和正倉院笙竽管墨書可以作證。</li>
+        <li><b>字源</b>：片假名每個字都有公認的字源（萬葉假名）。譜字若與假名出自同一個字（如也→ヤ），相像是因為省法相同；若背後是不同的字（如ス：琵琶後世作「下」，片假名出自「須」），相像只是筆形巧合。</li>
+        <li><b>字形</b>：比的是原卷寫法，還是今人的規範字形。規範字形（包括本工作臺的字形，以及 West、Chan 為 Unicode 擬的字形）常借用片假名的樣子，拿它來和片假名比，有循環論證之嫌。下表因此附上 P.3539 的手跡。</li>
+      </ol>
+    </div>
+    <div class="en">
+      <p>This page compares shapes only. Lute signs and katakana are both abbreviated Chinese characters, so some resemblance is to be expected. Before claiming descent, at least three things need checking:</p>
+      <ol>
+        <li><b>Date</b>: was the sign form in use in Japan before katakana appear (early 9th century)? The Tenpyō score (747) and the ink names on the Shōsōin mouth-organ pipes are the witnesses.</li>
+        <li><b>Source character</b>: every katakana has an accepted source among the man’yōgana. If a sign and a kana come from the same character (也→ヤ), they look alike because they were abbreviated the same way; if different characters stand behind them (ス: later biwa notation writes 下, katakana ス comes from 須), the likeness is a coincidence of strokes.</li>
+        <li><b>Which shape</b>: the manuscript’s hand, or a modern normalisation? Normalised glyphs, including this workbench’s and those West and Chan proposed for Unicode, often borrow katakana shapes, so comparing them with katakana risks circularity. The table therefore adds the hand of P.3539.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2><span class="zh">逐字對照</span><span class="en">Sign by sign</span></h2>
+      <div class="ctl"><div class="seg" id="kanaonly"></div><label class="chk"><input type="checkbox" id="kanaov"> <span class="zh">疊合比較</span><span class="en">Overlay</span></label></div></div>
+    <p class="hint"><span class="zh">「P.3539 手跡」是原卷〈二十譜字〉中的該字，依原卷分組次序截取；帶「?」者筆跡淡或殘，對應待核。「此形見於」標出這個形狀見於哪些唐代來源（林謙三 1964 表 1）。片假名字源依通行說。「日本後世」列近體琵琶譜與笙譜的寫法。勾選「疊合比較」，譜字會疊在假名上。</span><span class="en">“P.3539 hand” is the sign as written in the manuscript’s list of twenty, cut out in the manuscript’s order; a “?” marks faint or damaged strokes whose identification needs checking. “This shape in” shows which Tang sources write the sign in this shape (Hayashi 1964, table 1). Kana sources follow the standard account. “Later Japan” gives the later biwa and shō forms. Tick “Overlay” to lay the sign over the kana.</span></p>
+    <p class="sumline" id="kanasum"></p>
+    <div id="kanatable" class="tblwrap"></div>
+    <p class="credit">P.3539: Source gallica.bnf.fr / Bibliothèque nationale de France, Pelliot chinois 3539.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h2><span class="zh">年表</span><span class="en">Timeline</span></h2>
+      <p class="hint"><span class="zh">黑：樂譜；藍：訓點與假名；灰：近人說法。</span><span class="en">Black: scores; blue: glossing and kana; grey: modern claims.</span></p>
+      <div id="timeline"></div>
+    </div>
+    <div class="panel prose">
+      <h2><span class="zh">核查：石塚晴通說過片假名源自樂譜嗎？</span><span class="en">Check: did Ishizuka derive katakana from music notation?</span></h2>
+      <div class="zh">
+        <p>網上流傳「石塚晴通在《敦煌學·日本學》中提出片假名的原型與敦煌樂譜共享同一套符號系統」。核對正、續兩冊全文，沒有這個說法：</p>
+        <ul>
+          <li>續編〈有關中國周邊諸民族的漢文訓讀〉（頁 64–65）說片假名是萬葉假名在訓讀中省筆而成，並以新羅〈華嚴經寫經造成記〉（755）的口訣相比，說二者字源相同，甚至有相同的省體。</li>
+          <li>同頁提到的「樂譜說」，是ヲコト點起源的三說之一（另兩說為聲點說、自然發生說），石塚並未採用，也與片假名無關。</li>
+          <li>正編〈敦煌的加點本〉討論敦煌寫本的句讀、科段、破音等加點，以及漢字文化圈的訓讀習慣。石塚所謂敦煌影響，指的是這類加點符號；小林芳規曾引述此說（<a href="https://ir.lib.hiroshima-u.ac.jp/26948/files/33254" target="_blank" rel="noopener">論文</a>）。兩冊都沒有把片假名和琵琶譜字連在一起。</li>
+        </ul>
+      </div>
+      <div class="en">
+        <p>A claim circulating online says that Ishizuka Harumichi, in <i>Dunhuang xue · Riben xue</i>, argued that the prototypes of katakana share one symbol system with the Dunhuang scores. Neither volume says so:</p>
+        <ul>
+          <li>In the sequel volume (pp. 64–65) Ishizuka derives katakana from man’yōgana abbreviated in glossing and compares the glossing characters of a Silla copying record of 755, which he finds share sources with katakana and sometimes the same abbreviated forms.</li>
+          <li>The “music-score theory” mentioned on the same page is one of three theories of the origin of okototen (with the tone-mark and spontaneous theories); Ishizuka does not adopt it, and it concerns okototen, not katakana.</li>
+          <li>The first volume’s essay on Dunhuang annotated manuscripts concerns punctuation, section and tone marks. Ishizuka’s claim of Dunhuang influence refers to such marks, as Kobayashi Yoshinori reports (<a href="https://ir.lib.hiroshima-u.ac.jp/26948/files/33254" target="_blank" rel="noopener">article</a>). Neither volume connects katakana with lute signs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><h2><span class="zh">出處</span><span class="en">Sources</span></h2><div id="kanasrc"></div></div>
+</section>
+
+<!-- ============ SCHOLARS ============ -->
+<section class="view" id="v-scholars" hidden>
+  <div class="panel prose" id="scholars"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><span class="zh">譜字錄自陳應時《敦煌樂譜解譯辨證》（2005）第 8 章譯譜上方所排的譜字，含其校補；非原卷的直接錄文。引用請回查原書與 BnF 原件。</span><span class="en">The tablature is read from the signs printed above the staff in chapter 8 of Chen Yingshi, <i>Dunhuang yuepu jieyi bianzheng</i> (2005), including his supplements; it is not a diplomatic transcription of the manuscript. Check the book and the BnF originals before citing.</span></p>
+</footer>
+
+<script>
+/*__DATA__*/
+/*__JS__*/
+</script>
+</body>
+</html>
