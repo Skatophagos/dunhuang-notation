@@ -1,5 +1,7 @@
 # 敦煌琵琶譜工作臺 · Dunhuang Pipa Notation Workbench
 
+![The twenty signs of the Dunhuang pipa notation on four strings and four frets](dunhuang-notation-card.png)
+
 A bilingual (繁體中文 / English) workbench for the Tang–Five Dynasties pipa tablature from Dunhuang: P.3808, P.3719 and P.3539. It shows the signs, their string-and-fret positions, how the major decipherments differ, and how the same set of signs runs through the Japanese sources.
 
 ## Use
